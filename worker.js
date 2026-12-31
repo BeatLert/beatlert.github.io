@@ -21,4 +21,5 @@ function why(mv,k){ // hide one lead at a time and see how far the answer drops
 function setup(j,buf){T=j.threshold;MU=j.mean;SD=j.std;const u=new Uint16Array(buf);let o=0;W=j.sizes.map(n=>{const a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=f16(u[o++]);return a})}
 if(typeof self!='undefined'&&self.postMessage)self.onmessage=async e=>{try{if(!W){const[j,b]=await Promise.all([fetch('model.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('model.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})]);setup(j,b)}
  const t=performance.now(),r=e.data.why?why(e.data.mv,e.data.k):read(e.data.mv);self.postMessage({id:e.data.id,why:!!e.data.why,ms:performance.now()-t,...r})}catch(_){self.postMessage({id:e.data.id,error:true})}};
+if(typeof self!='undefined'&&self.postMessage)setInterval(()=>self.postMessage({tick:1}),1000);
 if(typeof module!='undefined')module.exports={setup,read,why};
