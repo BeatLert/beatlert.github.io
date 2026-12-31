@@ -2,22 +2,42 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BeatLert: AI-assisted triage of ECGs in hospitals</title>
 <meta name="description" content="A student prototype that puts the most serious ECGs in front of hospital doctors first.">
+<meta name="theme-color" content="#1a1145"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}body{background:#1a1145;color:#fff;font:18px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:880px;margin:0 auto;padding:44px 20px 60px}h1{font-size:clamp(46px,12vw,84px);letter-spacing:-.04em;line-height:1}
-.lead{font-size:21px;color:#d6ccff;margin:16px 0 28px;max-width:34em}video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;display:block}
-h2{font-size:24px;margin:40px 0 12px}ol{padding-left:1.3em}li{margin:8px 0;color:#ebe6ff}
-.note{margin-top:36px;padding:16px 18px;border-radius:12px;background:#ffffff14;color:#ebe6ff;font-size:16px}
-.soon{display:inline-block;margin-top:22px;padding:14px 20px;border-radius:12px;background:#ffffff1c;font-weight:600}
-footer{margin-top:36px;color:#b9adf0;font-size:15px}
-</style></head><body><main>
-<h1>BeatLert</h1>
-<p class="lead">AI-assisted ECG triage that puts the most serious tracings in front of hospital doctors first.</p>
-<video controls playsinline preload="metadata" poster="cover.jpg" src="demo.mp4">Your browser cannot play this video.</video>
-<!-- When the prototype is ready, replace the next line with a link to it -->
-<p class="soon">Interactive prototype: opening for the hackathon, 23–25 January 2027</p>
-<h2>How it works</h2>
-<ol><li>An ECG is uploaded.</li><li>AI gives a first reading with its reason, and places the ECG in a green, yellow or red zone.</li><li>Red cases alert doctors at once. If nobody takes one within five minutes, the on-call doctor is paged.</li><li>A doctor confirms or corrects every reading.</li></ol>
-<p class="note">This is a student prototype. The video is a simulated walkthrough with synthetic data. BeatLert is not a medical device and is not for clinical use.</p>
-<footer>Saleh Alolayan, Abdulaziz Alamr, Abdulmajeed Alamr, Hana Alsallomi, Nawaf Alhuwayrini<br>Qassim University, College of Medicine. Team HIH-18, 7th Health Innovation Hackathon.</footer>
-</main></body></html>
+:root{--night:#1a1145;--ink:#1e1446;--lav:#d6ccff;--g:#35c27a;--y:#ffc04d;--r:#ff5a4d}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--night);color:#fff;font:400 18px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+.w{max-width:1120px;margin:0 auto;padding-inline:20px}h1,h2{letter-spacing:-.035em;line-height:1.08;text-wrap:balance}h1{font-size:clamp(38px,5.4vw,64px)}h2{font-size:clamp(30px,4.4vw,46px)}
+a:focus-visible,video:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:26px;letter-spacing:-.03em;padding-block:22px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;padding-block:28px 20px}.hero p{color:var(--lav);font-size:20px;margin-top:18px;max-width:30em}
+video{width:100%;aspect-ratio:16/9;display:block;border-radius:16px;background:#000;border:1px solid #ffffff2b}.cap{font-size:15px!important;margin-top:10px!important}
+.pulse{display:block;width:100%;height:auto;margin-top:16px}.pulse path{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:d 1s linear both}.pulse .b{animation-delay:.9s;animation-duration:.8s}.pulse .c{animation-delay:1.6s;animation-duration:.5s}.bell{animation:f .4s 2s both}
+@keyframes d{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes f{from{opacity:0}to{opacity:1}}
+section{padding-block:clamp(56px,8vw,96px)}
+.paper{background-color:#fff7f6;background-image:linear-gradient(#f3c9c455 1px,transparent 1px),linear-gradient(90deg,#f3c9c455 1px,transparent 1px);background-size:24px 24px;color:var(--ink)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:36px}.facts b{display:block;font-size:clamp(60px,9vw,104px);letter-spacing:-.05em;line-height:1;color:#c62f20}.facts p{max-width:24em;margin-top:10px}.src{font-size:15px;color:#5d5478}
+.z{display:grid;grid-template-columns:180px 1fr;gap:8px 32px;padding-block:26px;border-top:1px solid #ffffff2b;align-items:baseline}.z:first-of-type{margin-top:32px}.z strong{font-size:30px;letter-spacing:-.03em}.z p{color:var(--lav);max-width:38em}.z.red p{color:#fff}
+.five{background:#2a1c66}.five ol{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.five li{border-top:5px solid var(--r);padding-top:16px}.five li:last-child{border-color:var(--g)}.five b{font-size:40px;letter-spacing:-.04em;line-height:1.1;display:block;font-variant-numeric:tabular-nums}.five li p{color:var(--lav);margin-top:6px}
+.team ul{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}.team li{padding-block:18px;border-top:1px solid #1e144633}.team li b{display:block;font-size:24px;letter-spacing:-.02em;line-height:1.25}.team li span{color:#5d5478}
+.aff{margin-top:10px;font-size:20px}
+footer{padding-block:32px 48px;color:var(--lav);font-size:15px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:26px;padding-top:8px}.facts,.five ol{grid-template-columns:1fr}.z{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse path,.bell{animation:none}}
+</style></head><body>
+<header class="w"><div class="brand"><svg viewBox="0 44 202 132" width="62" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"><path stroke="#35c27a" d="M10 132H50"/><path stroke="#ff5a4d" d="M100 132H122"/><path stroke="#ffc04d" d="M50 132L66 58L88 168L100 132"/><path stroke="#ff5a4d" fill="#ff5a4d" d="M126 132H190C180 122 179 112 179 97A21 21 0 0 0 137 97C137 112 136 122 126 132Z"/></g><path fill="#ff5a4d" d="M147 148h22a11 11 0 0 1-22 0Z"/></svg>BeatLert</div>
+<div class="hero"><div><h1>The most serious ECG should not wait its turn.</h1><p>BeatLert gives each ECG a first AI reading, ranks it by urgency and alerts doctors. A doctor makes every final decision.</p></div>
+<div><video controls playsinline preload="metadata" poster="cover.jpg" src="demo.mp4">Your browser cannot play this video.</video><p class="cap">58-second walkthrough, no sound. Synthetic data.</p>
+<!-- PROTOTYPE LINK GOES HERE --></div></div>
+<svg class="pulse" viewBox="0 0 1120 150" aria-hidden="true"><path pathLength="1" stroke="#35c27a" d="M6 96H210L222 78L234 96H270L282 30L298 132L310 96H480"/><path class="b" pathLength="1" stroke="#ffc04d" d="M480 96H560L572 74L586 96H620L634 20L654 140L668 96H800"/><path class="c" pathLength="1" stroke="#ff5a4d" d="M800 96H1010"/><g class="bell" transform="translate(884 -8) scale(.9)"><path style="animation:none;stroke-dasharray:none;fill:#ff5a4d" stroke="#ff5a4d" d="M126 116H206C194 104 192 90 192 72A26 26 0 0 0 140 72C140 90 138 104 126 116Z"/><path style="animation:none;stroke:none;fill:#ff5a4d" d="M152 134h28a14 14 0 0 1-28 0Z"/></g></svg></header>
+<main>
+<section class="paper"><div class="w"><h2>ECGs are misread, and time is lost</h2><div class="facts"><div><b>39.5%</b><p>of 526 ECGs were read wrong by one machine’s automatic printout.</p><p class="src">Kraik et al., Frontiers in Physiology, 2025</p></div><div><b>24.4%</b><p>of STEMI heart attack patients treated with primary PCI in 50 Saudi hospitals waited 90 minutes or more from arrival to treatment.</p><p class="src">AlSaleh et al., PLoS One, 2025 (STARS-2)</p></div></div></div></section>
+<section class="w"><h2>Three zones, one clear order</h2>
+<div class="z red"><strong style="color:var(--r)">▲ Red</strong><p>Serious findings. Goes to the top of the list, and doctors are alerted at once.</p></div>
+<div class="z"><strong style="color:var(--y)">◆ Yellow</strong><p>Findings to review. Listed for a doctor to look at.</p></div>
+<div class="z"><strong style="color:var(--g)">● Green</strong><p>Normal ECG. Listed for routine review by a doctor.</p></div></section>
+<section class="five"><div class="w"><h2>If nobody answers, it does not stop there</h2><ol><li><b>0:00</b><p>A red ECG arrives and doctors are alerted.</p></li><li><b>5:00</b><p>Nobody has taken the case, so the on-call doctor is paged. Each hospital would set its own limit.</p></li><li><b>Doctor decides</b><p>The doctor checks the reading against the tracing, then confirms or corrects it.</p></li></ol></div></section>
+<section class="paper team"><div class="w"><h2>The team behind BeatLert</h2><p class="aff">College of Medicine, Qassim University</p><ul><li><b>Saleh Alolayan</b><span>Project leader</span></li><li><b>Abdulaziz Alamr</b><span>Fourth-year medical student</span></li><li><b>Abdulmajeed Alamr</b><span>Fourth-year medical student</span></li><li><b>Hana Alsallomi</b><span>Fourth-year medical student</span></li><li><b>Nawaf Alhuwayrini</b><span>Project co-leader</span></li></ul></div></section>
+</main>
+<footer class="w"><p>Team HIH-18, 7th Health Innovation Hackathon, King Saud bin Abdulaziz University for Health Sciences, 23–25 January 2027.</p><p style="margin-top:10px">BeatLert is a student prototype. It is not a medical device and is not for clinical use.</p></footer>
+</body></html>
