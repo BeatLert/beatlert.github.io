@@ -92,5 +92,6 @@ $('app').addEventListener('change',e=>{if(e.target.id=='lim'){LIMIT=+e.target.va
 function tick(){let r=0;for(const c of C)if(c.p&&c.zone==2&&!c.taken&&!c.dec&&!c.paged&&secs(c)>=LIMIT){c.paged=1;r=1;if(calling==null)callUp(c);else toast('Another red ECG unclaimed',`${c.who[0]} · ${c.who[1]} ${c.who[2]}`)}
  const c=C.find(c=>c.id===open);if(r)return draw();if(c&&c.zone==2&&!c.taken&&!c.paged&&$('bt'))$('bt').textContent=mm(secs(c))+' · on-call paged at '+LT();document.querySelectorAll('[data-ago]').forEach(x=>x.textContent=ago(C.find(c=>c.id==x.dataset.ago)))}
 const ok=r=>{if(!r.ok)throw 0;return r};
+setInterval(tick,1000); // keeps the clock moving while the model is busy
 Promise.all([fetch('ecgs.json').then(ok).then(r=>r.json()),fetch('model.json').then(ok).then(r=>r.json()),fetch('ecgs.bin').then(ok).then(r=>r.arrayBuffer())]).then(async([a,m,b])=>{S=a;MD=m;DATA=new Int16Array(b);for(const id of START){next(id);while(busy&&!fail)await new Promise(r=>setTimeout(r,60))}}).catch(()=>{fail='The demo ECGs could not load. Reload the page.';draw()});draw();
 </script></body></html>
